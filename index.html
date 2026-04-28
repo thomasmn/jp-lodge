@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desconéctate | JP Lodge & City Stay</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+body{ font-family:'Inter',sans-serif; background:#fcfcfc; scroll-behavior:smooth; }
+.serif{ font-family:'Playfair Display',serif; }
+
+.glass{ background:rgba(255,255,255,0.9); backdrop-filter:blur(12px); }
+
+.img-hover{
+transition:0.5s ease;
+cursor:pointer;
+}
+.img-hover:hover{
+transform:scale(1.03);
+filter:brightness(1.05);
+}
+
+.map-container{
+border-radius:40px;
+overflow:hidden;
+box-shadow:0 20px 60px rgba(0,0,0,0.15);
+}
+
+.nav-link{
+font-size:12px;
+letter-spacing:0.15em;
+text-transform:uppercase;
+font-weight:600;
+}
+
+.btn{
+border-radius:999px;
+padding:10px 18px;
+font-size:12px;
+letter-spacing:0.15em;
+text-transform:uppercase;
+font-weight:700;
+}
+</style>
+</head>
+
+<body class="text-gray-900">
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/56976156262" target="_blank"
+class="fixed bottom-6 right-6 z-50 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition">
+<i class="fab fa-whatsapp text-2xl"></i>
+</a>
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 w-full z-50 glass border-b border-gray-100">
+<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+<div class="flex items-center gap-3">
+<img src="img/logo.jpeg" class="h-10">
+<span class="serif text-xl font-semibold uppercase tracking-widest">JP Lodge</span>
+</div>
+
+<div class="hidden md:flex items-center gap-10">
+<a href="#" class="nav-link hover:opacity-60">Inicio</a>
+<a href="#experiencia" class="nav-link hover:opacity-60">Experiencia</a>
+<a href="#ubicacion" class="nav-link hover:opacity-60">Ubicación</a>
+<a href="#concepcion" class="nav-link hover:opacity-60">City Stay</a>
+
+<a href="reservar.html"
+class="bg-black text-white btn hover:bg-gray-800">
+Reservar
+</a>
+</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="h-screen flex items-center justify-center bg-black relative overflow-hidden">
+<video autoplay muted loop playsinline class="absolute w-full h-full object-cover opacity-60">
+<source src="img/video_rocas.mp4">
+</video>
+
+<div class="relative text-center text-white px-6">
+<p class="uppercase tracking-[0.4em] text-xs mb-4 opacity-70">Chile • costa norte</p>
+<h1 class="serif text-5xl md:text-8xl italic">Desconéctate</h1>
+<p class="mt-4 opacity-80">Bahía Arrayán Costero • La Serena</p>
+</div>
+</section>
+
+<!-- EXPERIENCIA -->
+<section id="experiencia" class="py-28 bg-white">
+<div class="max-w-7xl mx-auto px-6 text-center mb-12">
+<h2 class="serif text-5xl italic mb-4">Experiencia Arrayán</h2>
+<p class="text-gray-400 uppercase text-xs tracking-[0.3em]">dunas • mar • descanso total</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 px-6">
+
+<div class="md:col-span-8 h-[500px] rounded-[30px] overflow-hidden">
+<img src="img/foto_panoramica.jpeg" class="w-full h-full object-cover img-hover">
+</div>
+
+<div class="md:col-span-4 h-[500px] rounded-[30px] overflow-hidden">
+<img src="img/foto_porton.jpg" class="w-full h-full object-cover img-hover">
+</div>
+
+<div class="md:col-span-4 h-[300px] rounded-[30px] overflow-hidden">
+<img src="img/foto_living.jpeg" class="w-full h-full object-cover img-hover">
+</div>
+
+<div class="md:col-span-4 h-[300px] rounded-[30px] overflow-hidden">
+<img src="img/foto_rocas.jpeg" class="w-full h-full object-cover img-hover">
+</div>
+
+<div class="md:col-span-4 h-[300px] rounded-[30px] overflow-hidden">
+<img src="img/foto_habitacion.jpeg" class="w-full h-full object-cover img-hover">
+</div>
+
+</div>
+</section>
+
+<!-- UBICACION -->
+<section id="ubicacion" class="py-28 bg-stone-50">
+<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+
+<div>
+<h2 class="serif text-5xl italic mb-4">Caleta de Hornos</h2>
+<p class="text-gray-600">
+Sector residencial en la costa de La Serena, ideal para descanso y desconexión total.
+</p>
+</div>
+
+<div class="map-container h-[350px]">
+<iframe
+src="https://maps.google.com/maps?q=Caleta%20Hornos%20Chile&t=&z=13&ie=UTF8&iwloc=&output=embed"
+width="100%" height="100%" style="border:0;" loading="lazy">
+</iframe>
+</div>
+
+</div>
+</section>
+
+<!-- RESERVA -->
+<section class="py-28 bg-white text-center">
+<h2 class="serif text-5xl mb-8 italic">Reserva tu estadía</h2>
+
+<a href="reservar.html"
+class="bg-black text-white px-10 py-5 rounded-full text-sm uppercase tracking-[0.2em] hover:bg-gray-800 transition">
+Reservar ahora
+</a>
+</section>
+
+<!-- CITY STAY -->
+<section id="concepcion" class="py-28 bg-stone-900 text-white">
+<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+
+<div>
+<h2 class="serif text-5xl italic mb-4">City Stay Concepción</h2>
+<p class="text-gray-400 mb-6">
+Apartamento en el centro de Concepción, ideal para estadías urbanas cómodas.
+</p>
+
+<a href="https://www.airbnb.es/rooms/1532782848334125844"
+target="_blank"
+class="flex items-center gap-3 bg-[#FF385C] hover:bg-[#E31C5F] px-6 py-3 rounded-full text-sm uppercase font-bold w-fit transition">
+
+<i class="fab fa-airbnb text-2xl"></i>
+<span>Ver en Airbnb</span>
+
+</a>
+</div>
+
+<div class="grid grid-cols-2 gap-4">
+<img src="img/foto_dpto1.jpg" class="col-span-2 rounded-3xl img-hover">
+<img src="img/foto_dpto2.jpg" class="rounded-3xl img-hover">
+<img src="img/foto_dpto3.jpg" class="rounded-3xl img-hover">
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-20 text-center border-t">
+<img src="img/logo.jpeg" class="h-14 mx-auto mb-4">
+<p class="text-xs tracking-[0.3em] text-gray-400 uppercase">
+Chile • desconexión total
+</p>
+</footer>
+
+</body>
+</html>

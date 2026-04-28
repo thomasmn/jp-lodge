@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reservar | JP Lodge</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{font-family:Inter,sans-serif;background:#fafafa}
+.serif{font-family:Playfair Display,serif}
+
+.day{
+height:46px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:999px;
+cursor:pointer;
+transition:.2s;
+}
+
+.day:hover{background:#eee}
+.day.selected{background:black;color:white}
+.day.range{background:#f3f3f3}
+</style>
+
+</head>
+
+<body class="text-gray-900">
+
+<div class="max-w-6xl mx-auto py-16 px-6">
+
+<h1 class="serif text-5xl mb-10 italic">Reserva tu estadía</h1>
+
+<div class="grid lg:grid-cols-2 gap-16">
+
+<!-- CALENDARIO -->
+<div>
+
+<div class="flex justify-between mb-4">
+<button onclick="prev()">←</button>
+<h2 id="month"></h2>
+<button onclick="next()">→</button>
+</div>
+
+<div class="grid grid-cols-7 text-xs text-gray-400 mb-2">
+<div>Do</div><div>Lu</div><div>Ma</div><div>Mi</div>
+<div>Ju</div><div>Vi</div><div>Sá</div>
+</div>
+
+<div id="calendar" class="grid grid-cols-7 gap-1"></div>
+
+</div>
+
+<!-- PANEL -->
+<div class="bg-white rounded-3xl shadow-xl p-8 h-fit">
+
+<img src="img/foto_panoramica.jpeg" class="rounded-2xl mb-6">
+
+<h3 class="text-xl font-semibold">JP Lodge</h3>
+<p class="text-gray-400 mb-4">Arrayán Costero</p>
+
+<!-- INPUTS -->
+<input id="nombre" placeholder="Nombre completo"
+class="w-full border p-3 rounded-xl mb-3">
+
+<input id="fono" placeholder="Teléfono / WhatsApp"
+class="w-full border p-3 rounded-xl mb-6">
+
+<div class="space-y-3 text-sm">
+
+<div class="flex justify-between">
+<span>Check in</span><span id="ci">—</span>
+</div>
+
+<div class="flex justify-between">
+<span>Check out</span><span id="co">—</span>
+</div>
+
+<div class="flex justify-between">
+<span>Noches</span><span id="noches">—</span>
+</div>
+
+<div class="border-t pt-3 flex justify-between font-semibold">
+<span>Abono</span><span id="abono">—</span>
+</div>
+
+</div>
+
+<button onclick="pagar()"
+class="mt-6 w-full bg-black text-white py-4 rounded-xl">
+Pagar con Webpay
+</button>
+
+</div>
+</div>
+</div>
+
+<script>
+
+let year=new Date().getFullYear()
+let month=new Date().getMonth()
+
+let checkIn=null
+let checkOut=null
+
+const PRICE=100
+
+const meses=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"]
+
+function render(){
+
+document.getElementById("month").innerText=meses[month]+" "+year
+
+const cal=document.getElementById("calendar")
+cal.innerHTML=""
+
+let first=new Date(year,month,1).getDay()
+let days=new Date(year,month+1,0).getDate()
+
+for(let i=0;i<first;i++) cal.innerHTML+="<div></div>"
+
+for(let d=1;d<=days;d++){
+
+let date=new Date(year,month,d)
+
+let el=document.createElement("div")
+el.className="day"
+el.innerText=d
+
+if(checkIn && date>=checkIn && checkOut && date<=checkOut){
+el.classList.add("range")
+}
+
+el.onclick=()=>select(date)
+
+cal.appendChild(el)
+}
+}
+
+function select(d){
+
+if(!checkIn || (checkIn && checkOut)){
+checkIn=d
+checkOut=null
+render()
+return
+}
+
+if(d>checkIn){
+checkOut=d
+}
+
+update()
+render()
+}
+
+function update(){
+
+if(!checkIn||!checkOut) return
+
+let nights=(checkOut-checkIn)/86400000
+let total=nights*PRICE
+
+document.getElementById("ci").innerText=checkIn.toDateString()
+document.getElementById("co").innerText=checkOut.toDateString()
+document.getElementById("noches").innerText=nights
+document.getElementById("abono").innerText="$"+(total/2).toLocaleString("es-CL")
+}
+
+function prev(){month--;if(month<0){month=11;year--}render()}
+function next(){month++;if(month>11){month=0;year++}render()}
+
+async function pagar(){
+
+const nombre=document.getElementById("nombre").value
+const fono=document.getElementById("fono").value
+
+if(!nombre||!fono){
+alert("Completa tus datos")
+return
+}
+
+if(!checkIn||!checkOut){
+alert("Selecciona fechas")
+return
+}
+
+let nights=(checkOut-checkIn)/86400000
+let total=nights*PRICE
+let abono=total/2
+
+const reserva={
+nombre,
+fono,
+ci:checkIn.toDateString(),
+co:checkOut.toDateString(),
+noches:nights
+}
+
+localStorage.setItem("reserva",JSON.stringify(reserva))
+
+const res=await fetch("http://localhost:3000/webpay/create",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({amount:Math.round(abono), reserva})
+})
+
+const data=await res.json()
+
+window.location.href=data.url+"?token_ws="+data.token
+}
+
+render()
+
+</script>
+
+</body>
+</html>
